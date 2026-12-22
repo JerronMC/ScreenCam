@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+          cache-provider: basic
+
+      # The repo stays flat; the Android folder layout is created only here
+      - name: Arrange project
+        run: |
+          M=app/src/main
+          mkdir -p $M/java/com/ron/screencam $M/res/xml $M/res/values $M/res/drawable
+          cp *.java $M/java/com/ron/screencam/
+          cp AndroidManifest.xml $M/
+          cp accessibility.xml $M/res/xml/
+          cp strings.xml $M/res/values/
+          cp icon.xml $M/res/drawable/
+          cp settings.gradle build.gradle app/
+
+      - name: Build
+        run: gradle -p app assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/*.apk ScreenCam.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ScreenCam-APK
+          path: ScreenCam.apk
+          if-no-files-found: error
