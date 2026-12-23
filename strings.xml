@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Screen Cam</string>
-    <string name="acc_desc">Screen Cam uses this only to float your camera bubble over other apps. It does not read your screen, record, or send anything. Made by Ron.</string>
+    <string name="acc_desc">Screen Cam uses this only to float your camera over other apps. It does not read your screen or send anything. A photo is saved only when you ask for one. Made by Ron.</string>
 </resources>
